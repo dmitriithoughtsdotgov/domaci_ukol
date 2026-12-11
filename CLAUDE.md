@@ -10,7 +10,7 @@ A React + TypeScript page with a table of food and drinks whose prices update li
 - `pnpm build` runs `tsc --noEmit`, then `vite build` into `dist`
 - `pnpm test` runs Vitest
 - `pnpm lint` runs Oxlint (type-aware), then `prettier --check`; `pnpm format` runs `prettier --write`
-- Run `pnpm lint`, `pnpm test --run` and `pnpm build` before proposing a commit.
+- A husky `pre-commit` hook runs `pnpm lint && pnpm vitest run && pnpm build`; a failing check blocks the commit. Never bypass it with `--no-verify`.
 
 ## Stack
 
