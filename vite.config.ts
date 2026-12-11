@@ -3,4 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  resolve: { tsconfigPaths: true }, // `@/…` → `src/…`, defined once in tsconfig.json
 })
