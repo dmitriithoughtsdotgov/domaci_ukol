@@ -17,6 +17,10 @@ body {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.items td.cuisine {
+  /* The polyfill font only covers flag code points; everything else falls through to the normal font. */
+  font-family: 'Twemoji Country Flags', var(--bp-typography-family-default);
+}
 .items td.tags .bp6-tag + .bp6-tag {
   margin-left: 4px;
 }
