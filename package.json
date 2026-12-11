@@ -22,7 +22,6 @@
     "@blueprintjs/core": "^6.24.0",
     "@tanstack/react-table": "^9.3.1",
     "effect": "^4.2.1",
-    "i18n-iso-countries": "^7.14.0",
     "jotai": "^3.1.0",
     "jotai-family": "^1.1.0",
     "react": "^19.3.1",
