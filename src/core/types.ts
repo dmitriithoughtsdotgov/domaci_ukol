@@ -17,3 +17,9 @@ export interface ItemDetails {
   readonly isVegan: boolean
   readonly isAlcoholic: boolean
 }
+
+export interface PricedItem extends ItemDetails {
+  readonly price: number
+  readonly currency: Currency
+  readonly updatedAt: Date
+}
