@@ -1,0 +1,40 @@
+{
+  "name": "ematiq-frontend-task",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.22.2 || ^24.15.0 || >=26.0.0",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "dev:app": "vite",
+    "dev:data-server": "node ./data-server.mjs --port 3000",
+    "dev": "pnpm run /dev:/",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@blueprintjs/core": "^6.24.0",
+    "@tanstack/react-table": "^9.3.1",
+    "effect": "^4.2.1",
+    "i18n-iso-countries": "^7.14.0",
+    "jotai": "^3.1.0",
+    "jotai-family": "^1.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
