@@ -1,4 +1,4 @@
-export type Currency = 'CZK' | 'EUR'
+import type { Currency } from './types'
 
 // Intl formatters are expensive to create, so build one per currency and reuse it.
 const priceFormatters: Record<Currency, Intl.NumberFormat> = {
