@@ -9,10 +9,14 @@ A React + TypeScript page with a table of food and drinks whose prices update li
 - `pnpm dev` runs the app (Vite) and the data server (`data-server.mjs`, port 3000) in parallel
 - `pnpm build` runs `tsc --noEmit`, then `vite build` into `dist`
 - `pnpm test` runs Vitest
+- `pnpm lint` runs Oxlint (type-aware), then `prettier --check`; `pnpm format` runs `prettier --write`
+- Run `pnpm lint`, `pnpm test --run` and `pnpm build` before proposing a commit.
 
 ## Stack
 
-Vite · React 19 · TypeScript 7 (strict) · Blueprint (`@blueprintjs/core`) · TanStack Table · Jotai · Effect (network layer only) · Vitest · built-in `Intl` for formatting.
+Vite · React 19 · TypeScript 7 (strict) · Blueprint (`@blueprintjs/core`) · TanStack Table · Jotai · Effect (network layer only) · Vitest · built-in `Intl` for formatting · Oxlint + Prettier.
+
+Oxlint instead of ESLint: `typescript-eslint` supports only `typescript <6.1`, and TypeScript 7 has no JS compiler API for it. Oxlint does not need that API, and its type-aware rules run on TypeScript 7 through `oxlint-tsgolint`. The layer rule (`src/core` imports no Effect, React, Jotai or other layers) is enforced in `.oxlintrc.json`.
 
 ## Architecture
 
@@ -26,23 +30,23 @@ WebSocket ─► validate each tuple ─► onPriceUpdate(id, price, currency, n
 
 Pure core, side effects at the edges:
 
-- `src/core`: pure functions with unit tests: formatters, country → flag, WS message parsing, pending/merge logic, and the scheduler decision (`state + now → what to fetch and when`). Time is always passed in as `now`. No React, no I/O, no Effect.
-- `src/infra`: side effects, written with Effect: the WebSocket `Stream` with reconnect (`Schedule`: exponential backoff, jitter, cap), the HTTP client with timeout, `Schema` validation, the scheduler timer. Everything is interrupted on unmount and is safe under StrictMode double mounting.
+- `src/core`: pure functions with unit tests: formatters, country → flag, pending/merge logic, and the scheduler decision (`state + now → what to fetch and when`). Time is always passed in as `now`. No React, no I/O, no Effect.
+- `src/infra`: side effects, written with Effect: the WebSocket `Stream` with reconnect (`Schedule`: exponential backoff, jitter, cap), the HTTP client with timeout, `Schema` decoding of WS messages and `/items` responses, the scheduler timer. Everything is interrupted on unmount and is safe under StrictMode double mounting.
 - `src/state`: Jotai: `itemAtomFamily(id)`, `idsAtom`, `sortAtom`, `filterAtom`, derived `visibleIdsAtom`, `connectionStatusAtom`.
 - `src/ui`: Blueprint `HTMLTable`, `Tag`, `InputGroup`. TanStack Table handles sorting and filtering only. Rows are keyed by id. Each cell is a `React.memo` component with primitive props, so a cell re-renders only when its own value changes.
 - The WS and HTTP base URL comes from `import.meta.env`, with `localhost:3000` as the default.
 
 ## Design decisions
 
-| Topic | Decision | Reason |
-|---|---|---|
-| Effect | Only in `src/infra` | Retry, reconnect, timeout and cancellation are where Effect pays off. The core stays plain, easy-to-test functions. |
-| Price sort with mixed currencies | Currency first, then amount | No conversion rate is given; an invented rate would make the order look accurate when it is not. |
-| `ENG` cuisine code | Maps to 🇬🇧 | `ENG` is not an ISO 3166 code. Unknown codes are shown as text. |
-| HTTP 400 | Split the batch in halves until the bad id is isolated, then drop it | One bad id poisons the whole batch; splitting saves the valid ids. Dropped ids are logged and counted in the status bar, and new ids never join a suspect batch. |
-| Same price received again | Last update is refreshed | Each WS message is an update event. The price cell does not re-render. |
-| Disconnected WebSocket | Table marked as stale | A stale price must never look live. |
-| Flags | Own alpha-3 → alpha-2 map for the codes in the data | Smaller and more explicit than a full country library. |
+| Topic                            | Decision                                                             | Reason                                                                                                                                                           |
+| -------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Effect                           | Only in `src/infra`                                                  | Retry, reconnect, timeout and cancellation are where Effect pays off. The core stays plain, easy-to-test functions.                                              |
+| Price sort with mixed currencies | Currency first, then amount                                          | No conversion rate is given; an invented rate would make the order look accurate when it is not.                                                                 |
+| `ENG` cuisine code               | Maps to 🇬🇧                                                           | `ENG` is not an ISO 3166 code. Unknown codes are shown as text.                                                                                                  |
+| HTTP 400                         | Split the batch in halves until the bad id is isolated, then drop it | One bad id poisons the whole batch; splitting saves the valid ids. Dropped ids are logged and counted in the status bar, and new ids never join a suspect batch. |
+| Same price received again        | Last update is refreshed                                             | Each WS message is an update event. The price cell does not re-render.                                                                                           |
+| Disconnected WebSocket           | Table marked as stale                                                | A stale price must never look live.                                                                                                                              |
+| Flags                            | Own alpha-3 → alpha-2 map for the codes in the data                  | Smaller and more explicit than a full country library.                                                                                                           |
 
 ## Invariants
 
@@ -72,3 +76,5 @@ Pure core, side effects at the edges:
 - Conventional Commits, small focused commits.
 - New logic in `src/core` comes with a unit test. Scheduler tests use Vitest fake timers.
 - Ask before adding a dependency.
+- No `any`, explicit or leaking (e.g. from `JSON.parse`): use `unknown` and decode. No `console.log`; `console.warn` / `console.error` only, for rejected input and failures. Both are enforced by Oxlint.
+- Imports: across layers use the `@/` alias (`@/core/types`), so the layer is visible at a glance. Within the same folder use relative imports (`./format`). `src/core` never imports from `@/infra`, `@/state` or `@/ui`.

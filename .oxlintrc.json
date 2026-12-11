@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "import", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "typeAware": true,
+    "denyWarnings": true
+  },
+  "env": { "browser": true },
+  "ignorePatterns": ["dist", "data-server.mjs"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+  },
+  "overrides": [
+    {
+      "files": ["src/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/infra", "@/infra/**", "@/state", "@/state/**", "@/ui", "@/ui/**", "../**"],
+                "message": "src/core is the pure core: it must not import from infra, state or ui."
+              },
+              {
+                "group": ["effect", "effect/**", "react", "react-dom", "jotai", "jotai/**"],
+                "message": "src/core is plain TypeScript: no Effect, React or Jotai."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
