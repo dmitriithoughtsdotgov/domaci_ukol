@@ -11,6 +11,14 @@ export const itemAtomFamily = atomFamily((_id: string) => atom<PricedItem | unde
 /** Ids of the items in the table, in arrival order. Changes only when an item is added. */
 export const idsAtom = atom<readonly string[]>([])
 
+/** All items in arrival order: the table's data. A new array whenever any item changes. */
+export const itemListAtom = atom((get) =>
+  get(idsAtom).flatMap((id) => {
+    const item = get(itemAtomFamily(id))
+    return item === undefined ? [] : [item]
+  }),
+)
+
 export type ConnectionStatus = 'connecting' | 'connected' | 'disconnected'
 export const connectionStatusAtom = atom<ConnectionStatus>('connecting')
 

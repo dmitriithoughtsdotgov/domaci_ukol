@@ -25,15 +25,15 @@ WebSocket ─► validate each tuple ─► onPriceUpdate(id, price, currency, n
   known id   ─► update the item atom (only if a value changed)
   unknown id ─► pending entry (keeps the latest price) ─► fetch scheduler (≥ 5 s, batched)
   HTTP ─► validate ─► merge with the pending price ─► add the item
-  ids + sort + filter ─► visibleIds (derived) ─► <Row id> ─► memoized cells
+  item list (derived) ─► TanStack sort + filter ─► row ids ─► <ItemRow id> ─► memoized cells
 ```
 
 Pure core, side effects at the edges:
 
 - `src/core`: pure functions with unit tests: formatters, country → flag, pending/merge logic, and the scheduler decision (`state + now → what to fetch and when`). Time is always passed in as `now`. No React, no I/O, no Effect.
 - `src/infra`: side effects, written with Effect: the WebSocket `Stream` with reconnect (`Schedule`: exponential backoff, jitter, cap), the HTTP client with timeout, `Schema` decoding of WS messages and `/items` responses, the scheduler timer. Everything is interrupted on unmount and is safe under StrictMode double mounting.
-- `src/state`: Jotai: `itemAtomFamily(id)`, `idsAtom`, `sortAtom`, `filterAtom`, derived `visibleIdsAtom`, `connectionStatusAtom`.
-- `src/ui`: Blueprint `HTMLTable`, `Tag`, `InputGroup`. TanStack Table handles sorting and filtering only. Rows are keyed by id. Each cell is a `React.memo` component with primitive props, so a cell re-renders only when its own value changes.
+- `src/state`: Jotai: `itemAtomFamily(id)`, `idsAtom`, derived `itemListAtom`, `connectionStatusAtom`, `droppedCountAtom`, `todayAtom` (moves at local midnight). `useSync` starts the infra sync engine and copies its state into the atoms.
+- `src/ui`: Blueprint `HTMLTable`, `Tag`, `InputGroup`. TanStack Table handles sorting and filtering only (its own state); column values are the displayed text, so the filter matches what the user sees. Rows are keyed by id and each `<ItemRow>` subscribes to its own atom. Each cell is a `React.memo` component with primitive props, so a cell re-renders only when its own value changes.
 - The WS and HTTP base URL comes from `import.meta.env`, with `localhost:3000` as the default.
 
 ## Design decisions

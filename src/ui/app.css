@@ -12,7 +12,30 @@ body {
 }
 .items {
   width: 100%;
+  /* Fixed widths: columns don't jump around as items with longer names arrive. */
+  table-layout: fixed;
 }
+.items th:nth-child(1) {
+  width: 22%;
+} /* Name */
+.items th:nth-child(2) {
+  width: 9%;
+} /* Type */
+.items th:nth-child(3) {
+  width: 8%;
+} /* Cuisine */
+.items th:nth-child(4) {
+  width: 24%;
+} /* Tags */
+.items th:nth-child(5) {
+  width: 13%;
+} /* Price */
+.items th:nth-child(6) {
+  width: 12%;
+} /* Created */
+.items th:nth-child(7) {
+  width: 12%;
+} /* Last update */
 .items td.numeric {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -26,4 +49,16 @@ body {
 }
 .items.stale tbody {
   opacity: 0.45;
+}
+.items .sort-button {
+  all: unset;
+  cursor: pointer;
+  font-weight: 600;
+}
+.items .sort-button:focus-visible {
+  outline: 2px solid var(--bp-intent-primary-rest, #2d72d2);
+}
+.bp6-input-group {
+  max-width: 320px;
+  margin-bottom: 12px;
 }

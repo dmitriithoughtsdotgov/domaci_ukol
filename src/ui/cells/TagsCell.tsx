@@ -1,5 +1,6 @@
 import { Tag } from '@blueprintjs/core'
 import { memo } from 'react'
+import { tagLabels } from '@/core/display'
 
 interface TagsProps {
   isVegetarian: boolean
@@ -7,24 +8,14 @@ interface TagsProps {
   isAlcoholic: boolean
 }
 
-export const TagsCell = memo(function TagsCell({ isVegetarian, isVegan, isAlcoholic }: TagsProps) {
+export const TagsCell = memo(function TagsCell(props: TagsProps) {
   return (
     <td className="tags">
-      {isVegetarian && (
-        <Tag minimal intent="success">
-          Vegetarian
+      {tagLabels(props).map((label) => (
+        <Tag key={label} minimal intent={label === 'Alcoholic' ? 'warning' : 'success'}>
+          {label}
         </Tag>
-      )}
-      {isVegan && (
-        <Tag minimal intent="success">
-          Vegan
-        </Tag>
-      )}
-      {isAlcoholic && (
-        <Tag minimal intent="warning">
-          Alcoholic
-        </Tag>
-      )}
+      ))}
     </td>
   )
 })
