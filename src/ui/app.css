@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+}
+.app {
+  padding: 16px;
+}
+.status-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.items {
+  width: 100%;
+}
+.items td.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.items td.tags .bp6-tag + .bp6-tag {
+  margin-left: 4px;
+}
+.items.stale tbody {
+  opacity: 0.45;
+}
