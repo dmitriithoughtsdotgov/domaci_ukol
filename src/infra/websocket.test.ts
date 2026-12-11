@@ -1,27 +1,7 @@
 import { Effect, Fiber, Stream } from 'effect'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { FakeSocket, fakeSocket as socket } from './fake-socket'
 import { priceEvents, type SocketEvent } from './websocket'
-
-class FakeSocket extends EventTarget {
-  static instances: FakeSocket[] = []
-  closed = false
-  constructor(readonly url: string) {
-    super()
-    FakeSocket.instances.push(this)
-  }
-  close() {
-    this.closed = true
-  }
-  emit(type: string, props: object = {}) {
-    this.dispatchEvent(Object.assign(new Event(type), props))
-  }
-}
-
-const socket = (index: number) => {
-  const s = FakeSocket.instances[index]
-  if (!s) throw new Error(`no socket #${index}`)
-  return s
-}
 
 beforeEach(() => {
   FakeSocket.instances = []
