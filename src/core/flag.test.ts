@@ -12,7 +12,7 @@ describe('cuisineFlag', () => {
     expect(cuisineFlag(code)).toBe(flag)
   })
 
-  it('returns an unknown code unchanged', () => {
-    expect(cuisineFlag('XYZ')).toBe('XYZ')
+  it.each(['XYZ', 'toString', 'constructor', '__proto__'])('returns unknown code %s unchanged', (code) => {
+    expect(cuisineFlag(code)).toBe(code)
   })
 })

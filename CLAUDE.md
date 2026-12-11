@@ -47,7 +47,7 @@ Pure core, side effects at the edges:
 ## Invariants
 
 - **Throttle, not debounce.** At most one `/items` request per 5 s, with `lastRequestAt` set before sending. At most one request in flight and at most 100 ids per batch. Ids already in flight are not re-queued. Ids missing from a 200 response get an attempt counter, so they are never refetched forever.
-- **Validate at the boundary.** Each WS tuple is validated on its own, so one bad tuple does not drop the rest. Both a single tuple and an array of tuples are accepted. Invalid input is logged and ignored. Check `response.ok` and the content-type before `.json()`, because error bodies are HTML.
+- **Validate at the boundary.** Each WS tuple is validated on its own, so one bad tuple does not drop the rest. Both a single tuple and an array of tuples are accepted. Invalid input is logged and ignored. `createdAt` must parse to a valid date and prices must be finite numbers, because `Intl` throws on an invalid `Date`. Check `response.ok` and the content-type before `.json()`, because error bodies are HTML.
 - **No needless re-renders.** A cell re-renders only when its own value changes; check with the React DevTools Profiler.
 - **Never white-screen.** An ErrorBoundary wraps the table, and there is an empty state while data arrives.
 
