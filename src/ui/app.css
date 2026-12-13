@@ -32,7 +32,7 @@ body {
 } /* Price */
 .items th:nth-child(6) {
   width: 12%;
-} /* Created */
+} /* Creation date */
 .items th:nth-child(7) {
   width: 12%;
 } /* Last update */

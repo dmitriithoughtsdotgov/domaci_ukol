@@ -58,7 +58,7 @@ export function makeColumns(today: Date) {
     }),
     helper.accessor((item) => formatCreatedAt(item.createdAt, today), {
       id: 'created',
-      header: 'Created',
+      header: 'Creation date',
       sortFn: byTime((item) => item.createdAt),
     }),
     helper.accessor((item) => formatUpdatedAt(item.updatedAt, today), {
