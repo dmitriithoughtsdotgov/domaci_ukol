@@ -88,6 +88,7 @@ Pure logic in the middle, side effects at the edges. Each layer only imports the
 ## Next steps
 
 - Currency conversion: prices now sort by currency, then amount. One order by value needs an exchange rate, and so a business decision on where the rate comes from and how fresh it must be.
+- Small screens: below ~600 px the seven columns get too narrow. Either scroll the table horizontally with a sticky Name column, or switch to one card per item.
 - Virtualize rows if the item count grows into thousands (no pagination is a requirement).
 - Show a per-row "stale" hint when a single item has not been updated for a long time.
 - Report dropped ids to monitoring, not only as a count in the status bar.
