@@ -47,3 +47,17 @@ export function cuisineFlag(alpha3: string): string {
   const indicator = (index: number) => REGIONAL_INDICATOR_A + alpha2.charCodeAt(index) - 65
   return String.fromCodePoint(indicator(0), indicator(1))
 }
+
+const regionNames = new Intl.DisplayNames('en', { type: 'region' })
+
+/**
+ * `'CHN'` → `'China (CHN)'`: the text behind a flag, used for its tooltip, the filter and sorting.
+ * An unknown code is returned as is.
+ */
+export function cuisineLabel(alpha3: string): string {
+  const alpha2 = ALPHA3_TO_ALPHA2.get(alpha3)
+  if (alpha2 === undefined) return alpha3
+  // ENG shares the UK flag, but its name should still say England.
+  const name = alpha3 === 'ENG' ? 'England' : (regionNames.of(alpha2) ?? alpha3)
+  return `${name} (${alpha3})`
+}

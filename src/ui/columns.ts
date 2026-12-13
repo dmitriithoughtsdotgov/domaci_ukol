@@ -10,6 +10,7 @@ import {
   type SortFn,
 } from '@tanstack/react-table'
 import { comparePrice, matchesText, tagLabels, typeLabel } from '@/core/display'
+import { cuisineLabel } from '@/core/flag'
 import { formatCreatedAt, formatPrice, formatUpdatedAt } from '@/core/format'
 import type { PricedItem } from '@/core/types'
 
@@ -47,7 +48,8 @@ export function makeColumns(today: Date) {
   return helper.columns([
     helper.accessor('name', { header: 'Name', sortFn: byText }),
     helper.accessor((item) => typeLabel(item.type), { id: 'type', header: 'Type', sortFn: byText }),
-    helper.accessor('cuisineCountry', { id: 'cuisine', header: 'Cuisine', sortFn: byText }),
+    // The flag can't be typed, so the column's text is the name behind it: "china" and "chn" both match.
+    helper.accessor((item) => cuisineLabel(item.cuisineCountry), { id: 'cuisine', header: 'Cuisine', sortFn: byText }),
     helper.accessor((item) => tagLabels(item).join(' '), { id: 'tags', header: 'Tags', sortFn: byText }),
     helper.accessor((item) => formatPrice(item.price, item.currency), {
       id: 'price',

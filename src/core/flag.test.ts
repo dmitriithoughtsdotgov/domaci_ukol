@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cuisineFlag } from './flag'
+import { cuisineFlag, cuisineLabel } from './flag'
 
 describe('cuisineFlag', () => {
   it.each([
@@ -14,5 +14,16 @@ describe('cuisineFlag', () => {
 
   it.each(['XYZ', 'toString', 'constructor', '__proto__'])('returns unknown code %s unchanged', (code) => {
     expect(cuisineFlag(code)).toBe(code)
+  })
+})
+
+describe('cuisineLabel', () => {
+  it.each([
+    ['CHN', 'China (CHN)'],
+    ['USA', 'United States (USA)'],
+    ['ENG', 'England (ENG)'],
+    ['XYZ', 'XYZ'],
+  ])('%s → %s', (code, label) => {
+    expect(cuisineLabel(code)).toBe(label)
   })
 })
