@@ -90,6 +90,6 @@ Pure logic in the middle, side effects at the edges. Each layer only imports the
 - Currency conversion: prices now sort by currency, then amount. One order by value needs an exchange rate, and so a business decision on where the rate comes from and how fresh it must be.
 - Small screens: below ~600 px the seven columns get too narrow. Either scroll the table horizontally with a sticky Name column, or switch to one card per item.
 - Virtualize rows if the item count grows into thousands (no pagination is a requirement).
-- Show a per-row "stale" hint when a single item has not been updated for a long time.
+- Mark a single row as stale when its price has not changed for a while (the threshold is a business decision), not only the whole table on disconnect.
 - Report dropped ids to monitoring, not only as a count in the status bar.
 - An end-to-end test (Playwright) for disconnect and reconnect against the real data server.
